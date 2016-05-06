@@ -3,7 +3,7 @@
 ### Why is my Pull Reqest not being merged?
 
 You have to know, the library team is very bussy, so merging patches could take some time. When there are outstanding issues ([KLC](https://github.com/KiCad/kicad-library/wiki/Kicad-Library-Convention)) left, fix them first.
-When you think all is fine and no one has touched the Pull Request lately, don't hesitate to contact the library team using irc or the mailing list.
+When you think all is fine and no one has touched the Pull Request lately, don't hesitate to contact the library team using irc or the [mailing list](https://launchpad.net/~kicad-lib-committers).
 
 
 ### How can I speedup the review process?
