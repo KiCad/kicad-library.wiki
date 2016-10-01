@@ -1,6 +1,6 @@
 # Kicad Library Convention
 
-_Revision 1.0, November 15th 2015_  
+_Revision 1.1, October 1st 2016_  
 _Devised by **Carl Poirier**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -33,6 +33,7 @@ _[kicad-developers](https://launchpad.net/~kicad-developers)_
 1. Field text uses a common size of 50mils.
 1. The Value field is prefilled with the object name.
 1. Description and keywords properties contain the relevant information.
+1. For components with a single default footprint, footprint field is filled with valid entry of the format "Footprint_Library:Footprint_Name" and is set to invisible.
 
 ### 4. Symbol Names
 
@@ -57,11 +58,12 @@ _[kicad-developers](https://launchpad.net/~kicad-developers)_
 1. Pad 1 is on the left first, then at the top, except at the top for PLCC (IPC-7351).
 1. For through-hole components, footprint anchor is set on pad 1.
 1. For surface-mount devices, footprint anchor is placed in the middle with respect to device lead ends (IPC-7351).
-1. Silkscreen is not superposed to pads, its outline is completely visible after board assembly, uses 0.15mm line width and provides a reference mark for pin 1 (IPC-7351).
-1. Courtyard line has a width 0.05mm. This line is placed so that its clearance is measured from its center to the edges of pads and body, and its position is rounded on a grid of 0.05mm.
+1. Silkscreen is not superposed to pads, its outline is completely visible after board assembly, uses 0.12mm line width and provides a reference mark for pin 1 (IPC-7351C).
+1. Courtyard line has a width 0.05mm. This line is placed so that its clearance is measured from its center to the edges of pads and body, and its position is rounded on a grid of 0.01mm.
 1. Courtyard clearance is 0.25mm except for components smaller than 0603 at 0.15mm, connectors, SMD canned capacitors and crystals at 0.5mm and BGA at 1.0mm. (IPC-7251, IPC-7351B)
 1. Cannot be duplicated to match a different pin ordering. This is to be handled in the symbol libraries.
-1. Value and reference have a height of 1mm.
+1. Fabrication layer contains an outline of the part using a 0.10mm line width.
+
 
 ### 7. Names for footprints of Surface-Mount Devices (SMD)
 
@@ -90,7 +92,8 @@ _[kicad-developers](https://launchpad.net/~kicad-developers)_
 1. Footprint name must match its filename. (.kicad_mod files)
 1. Doc property contains a full description of footprint.
 1. Keywords are separated by spaces.
-1. Value is filled with footprint name and is placed on the fabrication layer.
+1. Value has a height of 1.0mm, is filled with footprint name and is placed on the fabrication layer.
+1. Reference designator has a height of 2.0mm or smaller if needed and is placed on the fabrication layer.
 1. Attributes is set to the appropriate value, see tooltip for more information.
 1. All other properties are left to default values. (Move and Place: Free; Auto Place: 0 and 0,  Local Clearance Values: 0)
 1. 3D Shape ".wrl" files are named the same as their footprint and are placed in a folder named the same as the footprint library replacing the ".pretty" with ".3dshapes".
@@ -98,6 +101,9 @@ _[kicad-developers](https://launchpad.net/~kicad-developers)_
 ***
 
 **Changelog**
+
+    Revision 1.1, October 1st 2016
+    1. Specified IPC-7351C dimensions for silkscreen, courtyard and reference designator.
 
     Revision 1.0, November 15th 2015
     1. Fixed some repetition.
