@@ -26,7 +26,7 @@ _[kicad-developers](https://launchpad.net/~kicad-developers)_
 ### 3. General Rules for Symbols
 
 1. Using a 100mil grid, pin ends and origin must lie on grid nodes (IEC-60617).
-1. For black-box symbols, pins have a length of 100mils. Large pin numbers can be accomodated by incrementing the width in steps of 50mils.
+1. For black-box symbols, pins have a length of 100mils. Large pin numbers can be accomodated by incrementing the length in steps of 50mils.
 1. Origin is placed in the middle of symbol.
 1. Black-box components group pins logically, for example by function set, and ports in counter-clockwise position.
 1. Whenever possible, inputs are on the left and outputs are on the right.
