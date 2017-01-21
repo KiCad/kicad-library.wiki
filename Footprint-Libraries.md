@@ -1,9 +1,7 @@
 ## Footprint Libraries
 
-The following table lists the available footprint libraries.
-
 | Library | Description |
-=====================
+|---|---|
 | [Air_Coils_SML_NEOSID](https://www.github.com/kicad/Air_Coils_SML_NEOSID.pretty) | HAMxx31A_HDMxx31A |
 | [Buttons_Switches_SMD](https://www.github.com/kicad/Buttons_Switches_SMD.pretty) | Buttons and switches, surface mount |
 | [Buttons_Switches_THT](https://www.github.com/kicad/Buttons_Switches_THT.pretty) | Buttons and switches, through hole |
@@ -85,10 +83,8 @@ The following table lists the available footprint libraries.
 
 ## Deprecated Libraries
 
-The following table lists footprint libraries that have been marked as **deprecated** but are provided for legacy applications.
-
 | Library | Description |
-=====================
+|---|---|
 | [Discret](https://www.github.com/kicad/Discret.pretty) | Deprecated - will be removed |
 | [Divers](https://www.github.com/kicad/Divers.pretty) | Deprecated - will be removed |
 | [EuroBoard_Outline](https://www.github.com/kicad/EuroBoard_Outline.pretty) | Deprecated - will be removed |
