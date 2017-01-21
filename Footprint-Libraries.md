@@ -1,5 +1,8 @@
 ## Footprint Libraries
 
+Footprint libraries are maintained as individual `.pretty` repositories. The tables below list the available footprint libraries.
+
+## Latest Footprint Libraries
 | Library | Description |
 |---|---|
 | [Air_Coils_SML_NEOSID](https://www.github.com/kicad/Air_Coils_SML_NEOSID.pretty) | HAMxx31A_HDMxx31A |
