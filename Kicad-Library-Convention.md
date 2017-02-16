@@ -96,7 +96,7 @@ _[kicad-developers](https://launchpad.net/~kicad-developers)_
 1. Reference designator has a height of 2.0mm or smaller if needed and is placed on the fabrication layer.
 1. Attributes is set to the appropriate value, see tooltip for more information.
 1. All other properties are left to default values. (Move and Place: Free; Auto Place: 0 and 0,  Local Clearance Values: 0)
-1. 3D Shape ".wrl" files are named the same as their footprint and are placed in a folder named the same as the footprint library replacing the ".pretty" with ".3dshapes".
+1. 3D Shape ".wrl" files are named the same as their footprint and are placed in a folder named the same as the footprint library replacing the ".pretty" with ".3dshapes" (multiple variations of the same footprint can refer to the same 3D model and thus violate this rule)
 
 ***
 
