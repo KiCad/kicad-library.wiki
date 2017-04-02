@@ -76,20 +76,20 @@ Symbols that have a default footprint should still provide a valid footprint fil
 
 ## Symbol Variants
 
-Where symbols are provided in multiple pin-compatible footprint options, a single symbol can be used, with multiple footprint filters as described above.
+Where components have multiple footprint options, a separate symbol should be drawn for each footprint option. Each symbol should have the appropriate aliases added if required.
 
-However, often manufacturers provide a component in multiple footprints that are *not pin compatible*. This means that the same schematic symbol cannot be used for each footprint. In this case, a separate symbol must be drawn that matches the pinout for the different footprint.
+*Exception: Generic symbols can have multiple footprints assigned, but ONLY IF all footprint options are pin-compatible.*
 
-For symbols specific to a given manufacturer, the symbol name should follow the recommendations of the manufacturer.
+**Variant Naming**
+1. For symbols specific to a given manufacturer, the symbol name should follow the recommendations of the manufacturer.
+1. The naming convention for generic symbols drawn to match package variants is to append the simplified package name to the end of the symbol name, e.g. `SOIC-8`, `DIP-14`, `QFN-24` 
 
-The naming convention for generic symbols drawn to match package variants is to append the simplified package name to the end of the symbol name.
+As an example, consider the [LTC4357](http://cds.linear.com/docs/en/datasheet/4357fd.pdf). This is available in a 6-pin DFN package and an 8-pin MSOP.
 
-As an example, consider the [LTC4357](http://cds.linear.com/docs/en/datasheet/4357fd.pdf). This is available in a 6-pin DFN package and an 8-pin MSOP, which are not pin-compatible.
+This requires two symbols to be added, which should be named following the naming convention in the datasheet:
 
-This requires two symbols to be added, which should be named as follows:
-
-* `LTC4357_DFN`
-* `LTC4357_MSOP`
+* `LTC4357xDCB`
+* `LTC4357xMS8`
 
 Each symbol should then have the correct default footprint associated.
 
