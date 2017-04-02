@@ -15,7 +15,7 @@ Not all of the rules listed below can apply in all circumstances, and so excepti
 If the rules are uncertain on a given issue, users should try to match the convention of existing symbols and footprints when submitting a pull request.
 
 ### FAQ
-There is a list of [[Frequently Asked Questions|FAQ]] which covers library questions that are asked (frequently) when submiting symbols and footprints. It is a good idea to read through those questions before submitting for the first time. 
+There is a list of [[Frequently Asked Questions|Frequently-asked-questions]] which covers library questions that are asked (frequently) when submiting symbols and footprints. It is a good idea to read through those questions before submitting for the first time. 
 
 ### KLC Helper Scripts
 There are a set of [Python Scripts](https://github.com/KiCad/kicad-library-utils) which can be used to check if a symbol/footprint meets these rules. When a [Pull Request](https://help.github.com/articles/creating-a-pull-request/) is made to the KiCad libraries, the symbols / footprints are automatically checked using these scripts. It can be helpful to run them yourself before submitting a PR, as it will help speed up the merging process.
