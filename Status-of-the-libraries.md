@@ -4,7 +4,7 @@ A user who wants to make any of the libraries compliant (complex edit) should su
 
 
 | Library | Description | Symbols | KLC Compliance | Notes |
-|---|---|---|---|---|
+|---|---|:---:|:---:|---|
 | `74xgxx.lib` |  | 156 | 43.6% |
 | `74xx.lib` |  | 177 | 79.1% |
 | `ac-dc.lib` | AC-DC converters | 30 | 40.0% |
