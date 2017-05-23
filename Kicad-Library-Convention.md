@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0, April 2017_  
+_Revision 2.0.1, May 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -267,7 +267,7 @@ The following rules apply specifically to THT footprints (the general rules in s
    1. Auto Place: 0 and 0
    1. Local Clearance Values: 0
 1. 3D Shape files should be named the same as their footprint and are placed in a folder named the same as the footprint library replacing the `.pretty` with `.3dshapes`
-   1. Only STEP and WRL files are allowed
+   1. Only WRL files are allowed (.wrl)
    1. PATH prefix `${KISYS3DMOD}/` is recommended
    1. Variations of the same footprint can refer to the same 3D model (e.g. `R_0805_HandSoldering` should use the same 3D model as `R_0805`)
    1. 3D model references should be added even if the model does not yet exist (this helps with library maintenance)
@@ -279,6 +279,9 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.1, 23 May 2017
+1. Specified only WRL 3D models allowed
 
 Revision 2.0, April 2017
 1. Major rearranging / improvement of KLC
