@@ -106,7 +106,7 @@ Some libraries (e.g. `74xx.lib`) extensively use this feature (these libraries a
 * Connections are non-obvious
 * These logic symbols cannot be powered from separate rails
 
-*Hidden power pins such as this are not allowed for KLC compliant symbols.*
+*Hidden power pins are not allowed for KLC compliant symbols.*
 
 **Pin Stacking**
 
@@ -124,6 +124,12 @@ Pin stacking is allowed under the KLC under the following strict conditions:
 1. Pins all have the same graphical style
 1. Pins are not of the `No Connect` electrical type
 1. Only one pin is visible (all other pins set to invisible)
+
+*Caveats*
+
+Pin stacking should be treated with care, and the following extra conditions must be observed:
+
+When stacking `Output`, `Power Output` or `Power Input` pins, only one pin can be used with this electrical type. Other stacked pins must be set to `Passive` (and made invisible). This is because multiple output and power pins connected to the same net will cause ERC issues.
 
 **NC Pins**
 
