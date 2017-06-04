@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.1, May 2017_  
+_Revision 2.0.2, June 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -77,11 +77,12 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
    1. Fill style of symbol body is set to `Fill background`
    1. IEC-style symbols are used whenever possible
 1. Pin stacking. Placing pins in the same position results in the circuits being connected. Pins may be placed in the same location under certain circumstances:
-   1. Pins are not of type `No Connect`
+   1. Pins must not be of type `No Connect`
    1. Pins are logically connected in the symbol
    1. Pins must have the same name
    1. Pins must have the same electrical type
    1. Only one pin must be visible (all others set to invisible)
+   1. Stacks of type `Output`, `Power Output` and `Power Input` are special cases. One visible pin must have the correct type, and all other pins in the stack must be *passive* and *invisible*.
 1. Pins should be grouped logically, rather than physically
    1. Pin location should not necessarily follow footprint pinout
    1. Pins with similar functions should be placed together, e.g. `SPI_MISO, SPI_MOSI, SPI_SCK, SPI_CS` and `UART_TX, UART_RX`
@@ -279,6 +280,9 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.2 4 June 2017
+1. Added extra rule for pin-stacking
 
 Revision 2.0.1, 23 May 2017
 1. Specified only WRL 3D models allowed
