@@ -140,7 +140,7 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
   <br><a href="images/klc_3_12.png"><img src="images/klc_3_12.png" width="200"/></a>
 1. Power-Flag Symbols
    1. Power-flag symbols are designated by setting Reference field to `#PWR`
-   1. Contain exactly one pin, which is *invisible*, and must be either `Power Input` or `Power Output`
+   1. Contain exactly one pin, which is *invisible*, and must be set to electrical type `Power Input`
    1. Pin name must match the symbol name
   <br><a href="images/5v.png"><img src="images/5v.png" width="200"/></a>
 1. Graphical Symbols
