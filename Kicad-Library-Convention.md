@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.2, June 2017_  
+_Revision 2.0.3, June 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -108,8 +108,11 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
    1. __Datasheet__ field
    1. Pin names and numbers
 1. Default symbol fields contain the correct information
-   1. The __Reference__ field contains the appropriate [Reference Designator](https://en.wikipedia.org/wiki/Reference_designator) and is *visible*
-   1. The __Value__ field contains the name of the symbol and is *visible*
+   1. The __Reference__ field contains the appropriate [Reference Designator](https://en.wikipedia.org/wiki/Reference_designator) \(RefDes\) and is *visible*.
+      * For power-flag symbols (e.g. `+5V`, `GND`) the RefDes must always be `#PWR` (with leading `#` character)
+      * For graphical symbols (no pins or footprint) the RefDes must be set to `#SYM` and must be *invisible*. 
+   1. The __Value__ field contains the name of the symbol and is *visible*. 
+      *For power and graphical symbols, the value field must be invisible*
    1. The __Footprint__ field is filled according to rule `4.12` (below) and is *invisible*
    1. The __Datasheet__ field is left blank and is *invisible*
    1. The symbol contains no other custom fields
@@ -126,6 +129,7 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
    1. For components with multiple possible footprints, the __Footprint__ field should be left blank
    1. Footprint filters should be added as appropriate to match *all* possible footprints (see `KLC 4.13` below)
    1. Filters should be used even if a default footprint is given
+   1. The footprint field should be empty for power and graphical symbols 
 1. Footprint filters should match all appropriate footprints
    1. Filters use `*` wildcards to match multiple footprints e.g. `TO*220*` matches `TO220`, `TO-220_Reverse`, `TO-220-5`
    1. Filters should end with a `*` wildcard to allow matching of modified packages e.g. `_HandSoldering`
@@ -133,8 +137,11 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
    1. Filters should match dimension information (where required) to be as specific as possible, e.g. 
       1. `DIP*W7.62mm*` to match `DIP-22_W7.62mm` and not a DIP-22 with different width
       1. `SOIC*3.9x8.7mm*Pitch1.27mm*` to match `SOIC-14_3.9x8.7mm_Pitch1.27mm`
-
   <br><a href="images/klc_3_12.png"><img src="images/klc_3_12.png" width="200"/></a>
+1. Power-Flag Symbols
+   1. Power-flag symbols are designated by setting Reference field to `#PWR`
+   1. Contain exactly one pin, which is *invisible*, and must be either `Power Input` or `Power Output`
+   1. Pin name must match the symbol name
 
 **Example Images:**
 
@@ -280,6 +287,9 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.3 5 June 2017
+1. Added rules for power-flag symbols
 
 Revision 2.0.2 4 June 2017
 1. Added extra rule for pin-stacking
