@@ -15,7 +15,7 @@ Not all of the rules listed below can apply in all circumstances, and so excepti
 If the rules are uncertain on a given issue, users should try to match the convention of existing symbols and footprints when submitting a pull request.
 
 ### FAQ
-There is a list of [[Frequently Asked Questions|Frequently-asked-questions]] which covers library questions that are asked (frequently) when submiting symbols and footprints. It is a good idea to read through those questions before submitting for the first time. 
+There is a list of [[Frequently Asked Questions|Frequently-asked-questions]] which covers library questions that are asked (frequently) when submiting symbols and footprints. It is a good idea to read through those questions before submitting for the first time.
 
 ### KLC Helper Scripts
 There are a set of [Python Scripts](https://github.com/KiCad/kicad-library-utils) which can be used to check if a symbol/footprint meets these rules. When a [Pull Request](https://help.github.com/articles/creating-a-pull-request/) is made to the KiCad libraries, the symbols / footprints are automatically checked using these scripts. It can be helpful to run them yourself before submitting a PR, as it will help speed up the merging process.
@@ -44,7 +44,7 @@ KiCad symbol library files (`.lib` file extension) contain multiple schematic sy
 
 1. Manufacturer name e.g. `Microchip`, `Texas`
 1. Category or family of parts, e.g. `Capacitors`, `Spartan6`, etc.
-1. Extra library features 
+1. Extra library features
 
 ### 3. Symbol Names
 
@@ -110,8 +110,8 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
 1. Default symbol fields contain the correct information
    1. The __Reference__ field contains the appropriate [Reference Designator](https://en.wikipedia.org/wiki/Reference_designator) \(RefDes\) and is *visible*.
       * For power-flag symbols (e.g. `+5V`, `GND`) the RefDes must always be `#PWR` (with leading `#` character)
-      * For graphical symbols (no pins or footprint) the RefDes must be set to `#SYM` and must be *invisible*. 
-   1. The __Value__ field contains the name of the symbol and is *visible*. 
+      * For graphical symbols (no pins or footprint) the RefDes must be set to `#SYM` and must be *invisible*.
+   1. The __Value__ field contains the name of the symbol and is *visible*.
       *For power and graphical symbols, the value field must be invisible*
    1. The __Footprint__ field is filled according to rule `4.12` (below) and is *invisible*
    1. The __Datasheet__ field is left blank and is *invisible*
@@ -129,12 +129,12 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
    1. For components with multiple possible footprints, the __Footprint__ field should be left blank
    1. Footprint filters should be added as appropriate to match *all* possible footprints (see `KLC 4.13` below)
    1. Filters should be used even if a default footprint is given
-   1. The footprint field should be empty for power and graphical symbols 
+   1. The footprint field should be empty for power and graphical symbols
 1. Footprint filters should match all appropriate footprints
    1. Filters use `*` wildcards to match multiple footprints e.g. `TO*220*` matches `TO220`, `TO-220_Reverse`, `TO-220-5`
    1. Filters should end with a `*` wildcard to allow matching of modified packages e.g. `_HandSoldering`
    1. Filters should not match the pin count - this is performed by KiCad's internal footprint association
-   1. Filters should match dimension information (where required) to be as specific as possible, e.g. 
+   1. Filters should match dimension information (where required) to be as specific as possible, e.g.
       1. `DIP*W7.62mm*` to match `DIP-22_W7.62mm` and not a DIP-22 with different width
       1. `SOIC*3.9x8.7mm*Pitch1.27mm*` to match `SOIC-14_3.9x8.7mm_Pitch1.27mm`
   <br><a href="images/klc_3_12.png"><img src="images/klc_3_12.png" width="200"/></a>
@@ -142,6 +142,11 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
    1. Power-flag symbols are designated by setting Reference field to `#PWR`
    1. Contain exactly one pin, which is *invisible*, and must be either `Power Input` or `Power Output`
    1. Pin name must match the symbol name
+  <br><a href="images/5v.png"><img src="images/5v.png" width="200"/></a>
+1. Graphical Symbols
+   1. Reference field must be set to `#SYM` and must be *invisible*
+   1. No pins or footprint association
+  <br><a href="images/esd.png"><img src="images/esd.png" width="200"/></a>
 
 **Example Images:**
 
@@ -155,11 +160,11 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
 Each footprint library is a directory with the `.pretty` extension. Footprint libraries contain multiple footprint files with the `.kicad_mod` extension.
 
 1. Footprint library organisation:
-   1. Footprints are organised firstly by package type or function e.g. `QFN` or `Potentiometers` 
+   1. Footprints are organised firstly by package type or function e.g. `QFN` or `Potentiometers`
    1. Larger libraries may be further divided by sub-type e.g. `Resistors_SMD` or `Resistors_THT`
    1. Manufacturer specific libraries are named `Type_Manufacturer` e.g. `Connectors_JST`
 
-2. Footprint library naming 
+2. Footprint library naming
    1. Library name elements should be separated by underscore `_` character
    1. Library name elements should follow the ordering below (elements can be added or omitted as appropriate)
       1. Library type e.g. `Resistors`, `Capacitors`, `Connectors` (should be in plural form)
@@ -194,7 +199,7 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
 1. Pin-1 should be placed at the top-left. Where this is impractical, it should be placed closest to the top (IPC-7351)
 1. Silkscreen Layer (IPC-7351C)
    1. Reference Designator is supplied on `F.SilkS` layer
-      1. Text size = `1.00mm` 
+      1. Text size = `1.00mm`
       1. Text thickness = `0.15mm`
       1. Must be fully visible after component placement
    1. Silkscreen is not placed over pads
@@ -224,7 +229,7 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
    1. Footprint courtyard is provided on the `F.CrtYd` layer
    1. Courtyard uses `0.05mm` line width
    1. Courtyard lines are placed on a grid of `0.01mm`
-   1. Clearance is measured from exterior of pads and package outline 
+   1. Clearance is measured from exterior of pads and package outline
       1. Default courtyard clearance is `0.25mm`
       1. Components smaller than 0603 should have a clearance of `0.15mm`
       1. Connectors, canned capacitors, crystals, should have a clearance of `0.5mm`
