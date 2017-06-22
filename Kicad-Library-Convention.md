@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.3, June 2017_  
+_Revision 2.0.4, June 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -29,7 +29,7 @@ There are a set of [Python Scripts](https://github.com/KiCad/kicad-library-utils
 1. Manufacturer name is capitalized as normal, using only standard ASCII characters e.g. `NEC`, `Microchip`, `Wurth`
 1. When dimensions are used in part name, they are in millimeters, decimal places separated by a dot e.g. `C_Rect_L13mm_W4mm_P10mm`
 1. Filename is the same as the part name
-1. Reference fields are prefilled with the reference designator of the part (IEEE 315-1975)
+1. Reference fields are prefilled with the reference designator appropriate for the part (IEEE 315-1975)
 1. Filenames, symbol names, footprint names and model names must contain only valid characters, as below:
    1. Alphanumeric characters (`A-Z`, `a-z`, `0-9`)
    1. Underscore `_`
@@ -44,7 +44,7 @@ KiCad symbol library files (`.lib` file extension) contain multiple schematic sy
 
 1. Manufacturer name e.g. `Microchip`, `Texas`
 1. Category or family of parts, e.g. `Capacitors`, `Spartan6`, etc.
-1. Extra library features
+1. Extra library features e.g. `CMOS`
 
 ### 3. Symbol Names
 
@@ -54,14 +54,13 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
    1. May be shortened for common components e.g. `Conn_` for *Connector*
    1. Reference designator may be substituted for common parts e.g. `D`, `C`, `LED` (IEEE 315-1975)
 1. Add the *manufacturer* name if it is required to differentiate from other similar parts
+1. Manufacturer Part Number (MPN) should be used given preference
 1. Part number, including extension for specific footprint (JEDEC for common devices, e.g. `1N4001`)
 1. Any modification to the original symbol, indicated by appending the reason e.g. different pin ordering `Q_NPN_EBC`, `Q_NPN_BCE`
 1. Indicate quantity of elements for symbols arrays e.g. resistor array with 8 elements: `Resistor_x8`
-1. Where there are multiple package options for a symbol (which are not pin compatible) the symbol name should be appended with the simplified package name:
-  * `LTC4357_DFN`
-  * `LTC4357_MSOP`
-  * `PIC18F2xK80_QFN`
-  * `PIC18F4xK80_DIP`
+1. Use the manufacturer part number (*MPN*) as the name for the symbol where appropriate
+
+Further information on symbol naming is available in the [[Frequently Asked Questions|Frequently-asked-questions]].
 
 ### 4. General Rules for Symbols
 
@@ -118,6 +117,7 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
    1. The symbol contains no other custom fields
 1. Part meta-data is filled in as appropriate
    1. __Description__ field contains comma-separated device information
+      1. For symbols with a default footprint, the human-readable footprint name should be appended to the description e.g. `SOIC-8`
    1. Part name should *not* be included in the Description field
    1. For parts with different symbols associated with different footprints, shortform footprint name should be specified in the description field (e.g. `DIP8`)
    1. __Keywords__ field contains space-separated keyword values
@@ -292,6 +292,9 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.4 - 22 June 2017
+1. Updated symbol naming information
 
 Revision 2.0.3 5 June 2017
 1. Added rules for power-flag symbols

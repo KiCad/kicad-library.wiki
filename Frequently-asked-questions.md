@@ -1,7 +1,7 @@
-# KiCad Library FAQ (Frequently Asked Questions) 
+# KiCad Library FAQ (Frequently Asked Questions)
 
 ## I've found an error in a symbol/footprint/model - what now?
-The answer, as often happens, is *it depends*. 
+The answer, as often happens, is *it depends*.
 
 **Search outstanding Issues and Pull Requests**
 
@@ -47,6 +47,49 @@ Pull requests are subjected to a set of Python scripts to run automatic validati
 
 Users can run these scripts locally, which greatly speeds up the submission process. Scripts are available in the [KiCad Library Utils](https://github.com/KiCad/kicad-library-utilshttps://github.com/KiCad/kicad-library-utils) repository.
 
+## Atomic vs Generic parts
+
+The symbols in the KiCAD library can be roughly categorized into two types:
+
+* **Generic symbols** - these symbols do not have an associated footprint. They can be matched to compatible footprints as appropriate. They are not not associated with a particular manufacturer part number (MPN).
+* **Atomic parts** - these are fully defined parts, with a defined footprint and associated with a unique part number.
+
+### Generic symbols
+
+Generic symbols allow flexibility in the design workflow. These symbols can be first added to the schematic, and the footprint selected before PCB layout. Using generic symbols allow a small number of library elements to represent a large number of possible components.
+
+An example of the use of generic symbols is the `Resistor` and `Capacitor` symbols present in the KiCAD library. These symbols do not have an assigned footprint, as there are *many* possible footprints that are compatible. They also do not have a defined MPN as there are millions of matching part numbers.
+
+**Footprint Filters**
+
+The symbol should provide a list of wildcard filters which match the compatible footprints for that symbol. These wildcard symbols use `?` and `*` characters to designate search patterns, where `?` matches a single character and `*` matches multipler characters.
+
+e.g. for a resistor, one such filter would be `R_*`.
+
+### Atomic parts
+
+Atomic parts completely define a unique part, matching a schematic symbol to a single unique footprint. An atomic part should be associated with a manufacturer part number.
+
+**Associated Footprint**
+
+An atomic part must have an associated footprint (which is present in the footprint libraries).
+
+**MPN Naming**
+
+Atomic parts should be named according to the manufacturer part number.
+
+**Footprint Variants**
+
+For parts that are available in different footprints, a unique part should be created for each variant. These variants should be named according to the manufacturer datasheet.
+
+**Parameter Variants**
+
+For parts with variations of operational parameters (e.g. Voltage Output), an *ALIAS* should be created for each variant. These aliases should be named according to the manufacturer datasheet.
+
+**Avoid Overspecification**
+
+Some elements of the MPN can be ignored when creating a part *ALIAS* as described above. For example, the *packaging* of the part (tape / reel / etc) may be ignored to reduce library clutter. In such a case, the relevent characters in the part name can be replaced with a 'don't care' character e.g. `x`.
+
 ## Footprint association
 
 Associating footprints to schematic symbols can often be confusing to new users. KiCad schematic symbols support both a *default footprint* and *footprint filters*.
@@ -66,12 +109,6 @@ Each symbol also supports a list of footprint *filters* which specify allowable 
 
 Footprint filters use the asterisk (\*) symbol as a wildcard to allow matching various footprint names. This allows matches for variants of the same footprint e.g. `SOIC-8*` will match `SOIC-8` and `SOIC-8_HandSoldering`.
 
-For example [MCP6004](http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf) is available in DIP / SOIC / SSOP packages (with the same pinout). To simplify footprint association, each package type can be added as a filter to the symbol:
-
-* `*DIP*W7.62mm*`
-* `*SOIC*Pitch1.27mm*`
-* `*SSOP*Pitch0.65mm*`
-
 Symbols that have a default footprint should still provide a valid footprint filter to allow for alternate versions of the footprint (e.g. hand soldering variant).
 
 ## Symbol Variants
@@ -82,7 +119,7 @@ Where components have multiple footprint options, a separate symbol should be dr
 
 **Variant Naming**
 1. For symbols specific to a given manufacturer, the symbol name should follow the recommendations of the manufacturer.
-1. The naming convention for generic symbols drawn to match package variants is to append the simplified package name to the end of the symbol name, e.g. `SOIC-8`, `DIP-14`, `QFN-24` 
+1. The naming convention for generic symbols drawn to match package variants is to append the simplified package name to the end of the symbol name, e.g. `SOIC-8`, `DIP-14`, `QFN-24`
 
 As an example, consider the [LTC4357](http://cds.linear.com/docs/en/datasheet/4357fd.pdf). This is available in a 6-pin DFN package and an 8-pin MSOP.
 
@@ -156,7 +193,7 @@ This approach should not be taken for single-unit symbols - power pins should in
 
 ## Silkscreen layer
 
-The silkscreen layer is used to show the outline of the the component on the PCB, and mark the position of Pin-1 (where applicable). 
+The silkscreen layer is used to show the outline of the the component on the PCB, and mark the position of Pin-1 (where applicable).
 
 The silkscreen layer also contains the component RefDes (Reference Designator) which is used to locate components on the board after assembly. The RefDes must be placed *outside* the boundary of the component and must be visible after assembly.
 
@@ -201,8 +238,6 @@ In such a case, the specific KLC rules can be *ignored* (at the discretion of th
 
 ## KLC warns about incorrect 3D model name
 
-When there are multiple variants of a footprint that use the same physical package, *all* of the footprints should use the same model. This will result in a *warning* from the KLC scripts which, in this case, may be ignored. 
+When there are multiple variants of a footprint that use the same physical package, *all* of the footprints should use the same model. This will result in a *warning* from the KLC scripts which, in this case, may be ignored.
 
 Users should **not** submit multiple 3D models for slight variations of the same footprint (e.g. a *HandSoldering* variant of an 0805 resistor should use the same model as the *WaveSoldering* variant).
-
-
