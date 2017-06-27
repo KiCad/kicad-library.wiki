@@ -108,8 +108,8 @@ Further information on symbol naming is available in the [[Frequently Asked Ques
    1. Pin names and numbers
 1. Default symbol fields contain the correct information
    1. The __Reference__ field contains the appropriate [Reference Designator](https://en.wikipedia.org/wiki/Reference_designator) \(RefDes\) and is *visible*.
-      * For power-flag symbols (e.g. `+5V`, `GND`) the RefDes must always be `#PWR` (with leading `#` character)
-      * For graphical symbols (no pins or footprint) the RefDes must be set to `#SYM` and must be *invisible*.
+      1. For power-flag symbols (e.g. `+5V`, `GND`) the RefDes must always be `#PWR` (with leading `#` character)
+      1. For graphical symbols (no pins or footprint) the RefDes must be set to `#SYM` and must be *invisible*.
    1. The __Value__ field contains the name of the symbol and is *visible*.
       *For power and graphical symbols, the value field must be invisible*
    1. The __Footprint__ field is filled according to rule `4.12` (below) and is *invisible*
