@@ -62,7 +62,7 @@ An example of the use of generic symbols is the `Resistor` and `Capacitor` symbo
 
 **Footprint Filters**
 
-The symbol should provide a list of wildcard filters which match the compatible footprints for that symbol. These wildcard symbols use `?` and `*` characters to designate search patterns, where `?` matches a single character and `*` matches multipler characters.
+The symbol should provide a list of wildcard filters which match the compatible footprints for that symbol. These wildcard symbols use `?` and `*` characters to designate search patterns, where `?` matches a single character and `*` matches multiple characters.
 
 e.g. for a resistor, one such filter would be `R_*`.
 
