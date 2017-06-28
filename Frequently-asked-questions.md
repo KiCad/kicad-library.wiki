@@ -84,11 +84,11 @@ For parts that are available in different footprints, a unique part should be cr
 
 **Parameter Variants**
 
-For parts with variations of operational parameters (e.g. Voltage Output), an *ALIAS* should be created for each variant. These aliases should be named according to the manufacturer datasheet.
+For parts with variations of operational parameters (e.g. voltage output of a linear regulator family), an *ALIAS* should be created for each variant. These aliases should be named according to the manufacturer datasheet.
 
 **Avoid Overspecification**
 
-Some elements of the MPN can be ignored when creating a part *ALIAS* as described above. For example, the *packaging* of the part (tape / reel / etc) may be ignored to reduce library clutter. In such a case, the relevent characters in the part name can be replaced with a 'don't care' character e.g. `x`.
+Some elements of the MPN can be ignored when creating a part *ALIAS* as described above. For example, the *packaging* of the part (tape / reel / etc) may be ignored to reduce library clutter. In such a case, the relevent characters in the part name can be replaced with a 'wildcard' character e.g. `x`.
 
 ## Footprint association
 
