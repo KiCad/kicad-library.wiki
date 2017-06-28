@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.4, June 2017_  
+_Revision 2.0.5, June 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -222,7 +222,7 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
       1. Size of text matched to component size (should fit inside component outline)
       1. Recommended text size = `1.00mm`
       1. Allowable text size = `0.25mm` to `2.00mm`
-      1. Allowable text thickness = `0.025mm` to `0.20mm` (should be `10%` of text size)
+      1. Allowable text thickness = `0.05mm` to `0.20mm` (should be approximately `10%` of text size without being too thin)
       1. To get second instance of RefDes, add text labeled `"%R"`
 <br><a href="images/klc7_3_4_5.png"><img src="images/klc7_3_4_5.png" width="200"/></a>
 1. Courtyard Layer (IPC-7251, IPC-7351C)
@@ -292,6 +292,9 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.5 - 28 June 2017
+1. Improved wording for RefDes text size requirement
 
 Revision 2.0.4 - 22 June 2017
 1. Updated symbol naming information
