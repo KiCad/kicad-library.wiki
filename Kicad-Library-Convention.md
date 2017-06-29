@@ -222,7 +222,7 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
       1. Size of text matched to component size (should fit inside component outline)
       1. Recommended text size = `1.00mm`
       1. Allowable text size = `0.25mm` to `2.00mm`
-      1. Allowable text thickness = `0.05mm` to `0.20mm` (should be approximately `10%` of text size without being too thin)
+      1. Allowable text thickness = `0.05mm` to `0.20mm` (should be approximately `10%` to `15%` of text size without being too thin)
       1. To get second instance of RefDes, add text labeled `"%R"`
 <br><a href="images/klc7_3_4_5.png"><img src="images/klc7_3_4_5.png" width="200"/></a>
 1. Courtyard Layer (IPC-7251, IPC-7351C)
