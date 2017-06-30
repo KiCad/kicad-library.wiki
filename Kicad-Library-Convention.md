@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.5, June 2017_  
+_Revision 2.0.6, June 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -249,6 +249,8 @@ The following rules apply specifically to SMD footprints (the general rules in s
    1. Front Mask (`F.Mask`)
    1. Front paste (`F.Paste`)
 
+*Note: The layer requirements for surface mount pads often require adjustment based on solderpaste / stencil requirements. The manufacturer datasheet should be followed in preference to these layer suggestions if there is a conflict.*
+
 **Example Images:**
   <br><a href="images/klc_8_2.png"><img src="images/klc_8_2.png" width="200"/></a>
 
@@ -292,6 +294,9 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.6 - 30 June 2017
+1. Added exception description for solderpaste / stencil requirements
 
 Revision 2.0.5 - 28 June 2017
 1. Improved wording for RefDes text size requirement
