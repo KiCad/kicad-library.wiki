@@ -121,7 +121,7 @@ Where components have multiple footprint options, a separate symbol should be dr
 1. For symbols specific to a given manufacturer, the symbol name should follow the recommendations of the manufacturer.
 1. The naming convention for generic symbols drawn to match package variants is to append the simplified package name to the end of the symbol name, e.g. `SOIC-8`, `DIP-14`, `QFN-24`
 
-As an example, consider the [LTC4357](http://cds.linear.com/docs/en/datasheet/4357fd.pdf). This is available in a 6-pin DFN package and an 8-pin MSOP.
+As a first example, consider [LTC4357](http://cds.linear.com/docs/en/datasheet/4357fd.pdf) which is available in a 6-pin DFN package and an 8-pin MSOP.
 
 This requires two symbols to be added, which should be named following the naming convention in the datasheet:
 
@@ -129,6 +129,14 @@ This requires two symbols to be added, which should be named following the namin
 * `LTC4357xMS8`
 
 Each symbol should then have the correct default footprint associated.
+
+Another example is when two equivalent parts have different MPNs. [On Semi MC33078P](https://www.onsemi.com/pub/Collateral/MC33078-D.PDF) and [ST MC33078N](http://www.st.com/content/ccc/resource/technical/document/datasheet/group0/2d/7d/0e/f1/e8/03/42/4c/CD00000474/files/CD00000474.pdf/jcr:content/translations/en.CD00000474.pdf) are both versions of the same dual opamp in a DIP8 package, but they have different MPNs.
+
+In this case, the symbol should be named `MC33078N` with `MC33078P` as an ALIAS. Both MPNs will then be in KiCad and allow selection of either MPN.
+
+The last example is when a part has different pinouts in the same package. [MCP6566](http://ww1.microchip.com/downloads/en/DeviceDoc/DS20002143E.pdf) is available with 3 different pinouts all in the same SOT-23-5 package.
+
+Three symbols should be created, named `MCP6566`, `MCP6566R`, and `MCP6566U`. The pinouts will all be different and, if neither has an ALIAS, they can each be assigned the same default footprint.
 
 ## Pin issues
 
