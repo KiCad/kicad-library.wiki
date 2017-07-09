@@ -35,6 +35,7 @@ There are a set of [Python Scripts](https://github.com/KiCad/kicad-library-utils
    1. Underscore `_`
    1. Hyphen / dash `-`
    1. Period / dot `.`
+1. Library files use Unix-style line endings (**LF**) rather than DOS-style (*CRLF*)
 
 ## Symbol Libraries
 
