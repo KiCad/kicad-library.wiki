@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.6, June 2017_  
+_Revision 2.0.7, July 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -295,6 +295,9 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.7 - 9 July 2017
+1. Added rule for Unix-style line endings
 
 Revision 2.0.6 - 30 June 2017
 1. Added exception description for solderpaste / stencil requirements
