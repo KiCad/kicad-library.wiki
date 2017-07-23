@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.7, July 2017_  
+_Revision 2.0.8, July 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -35,7 +35,7 @@ There are a set of [Python Scripts](https://github.com/KiCad/kicad-library-utils
    1. Underscore `_`
    1. Hyphen / dash `-`
    1. Period / dot `.`
-1. Library files use Unix-style line endings (**LF**) rather than DOS-style (*CRLF*)
+1. Library files use Unix-style line endings (**LF**) rather than DOS-style (**CR+LF**)
 
 ## Symbol Libraries
 
@@ -59,7 +59,6 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
 1. Part number, including extension for specific footprint (JEDEC for common devices, e.g. `1N4001`)
 1. Any modification to the original symbol, indicated by appending the reason e.g. different pin ordering `Q_NPN_EBC`, `Q_NPN_BCE`
 1. Indicate quantity of elements for symbols arrays e.g. resistor array with 8 elements: `Resistor_x8`
-1. Use the manufacturer part number (*MPN*) as the name for the symbol where appropriate
 
 Further information on symbol naming is available in the [[Frequently Asked Questions|Frequently-asked-questions]].
 
@@ -203,8 +202,10 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
       1. Text size = `1.00mm`
       1. Text thickness = `0.15mm`
       1. Must be fully visible after component placement
-   1. Silkscreen is not placed over pads
-   1. For SMD components, silkscreen is completely visible after board assembly (should not be under component)
+   1. Silkscreen clearance
+      1. Silkscreen must not be placed over pads
+      1. Silkscreen must have at least 0.2mm clearance around pads
+   1. For SMD components, silkscreen is completely visible after board assembly (must not be under component)
    1. For THT components, silkscreen outline must be visible after board assembly. Silkscreen may be added under component to aid in assembly
    1. Silkscreen line width is `0.12mm` (`0.1mm` is allowed for high density, `0.15mm` for low density) - IPC-7351C
    1. Pin-1 designator is provided on Silkscreen layer where appropriate
@@ -225,6 +226,7 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
       1. Allowable text size = `0.25mm` to `2.00mm`
       1. Allowable text thickness = `0.05mm` to `0.20mm` (should be approximately `10%` to `15%` of text size without being too thin)
       1. To get second instance of RefDes, add text labeled `"%R"`
+      1. Rotation of second RefDes should be aligned with the major axis of the component outline
 <br><a href="images/klc7_3_4_5.png"><img src="images/klc7_3_4_5.png" width="200"/></a>
 1. Courtyard Layer (IPC-7251, IPC-7351C)
    1. Footprint courtyard is provided on the `F.CrtYd` layer
@@ -295,6 +297,11 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.8 - 24 July 2017
+1. Added extra information for Silkscreen clearance
+1. Removed redundant rule information (3.3 / 3.7)
+1. Fixed formatting issues for 1.8
 
 Revision 2.0.7 - 9 July 2017
 1. Added rule for Unix-style line endings
