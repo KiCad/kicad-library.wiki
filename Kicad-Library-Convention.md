@@ -246,7 +246,8 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
 The following rules apply specifically to SMD footprints (the general rules in section 7 also apply).
 
 1. Footprint *Placement type* should be set to `Surface mount`
-1. Footprint anchor should be placed in the middle of the footprint (IPC-7351). Generally this is the centroid calculated with respect to the device lead ends. However, if the datasheet specifies an origin for Pick-and-Place, this should be used.
+1. Footprint anchor should be placed in the middle of the footprint (IPC-7351). Generally this is the centroid calculated with respect to the device lead ends. 
+   1. If the datasheet specifies an origin for Pick-and-Place, this should be used in preference.
 1. Pad layer settings:
    1. Front copper (`F.Cu`)
    1. Front Mask (`F.Mask`)
