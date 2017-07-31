@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.8, July 2017_  
+_Revision 2.0.9, July 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -240,13 +240,18 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
 1. Footprints should not be duplicated to match a different pin ordering. This is to be handled in the symbol libraries.
 1. If footprints contain multiple pads that are *physically connected*, these pads should all have the same number.
 <br><a href="images/klc_7_7.png"><img src="images/klc_7_7.png" width="200"/></a>
+1. Keepout Areas - until KiCad has a native method to define keepout areas within a footprint, keepouts should be defined as follows:
+   1. Area shape should be drawn on the `Dwgs.User` layer
+   1. Area should be diagonally hatched
+   1. Descriptive text can be added on the `Cmts.User` layer
+<br><a href="images/klc_7_8.png"><img src="images/klc_7_8.png" width="200"/></a>
 
 ### 8. Rules for Surface Mount Devices (SMD) Footprints
 
 The following rules apply specifically to SMD footprints (the general rules in section 7 also apply).
 
 1. Footprint *Placement type* should be set to `Surface mount`
-1. Footprint anchor should be placed in the middle of the footprint (IPC-7351). Generally this is the centroid calculated with respect to the device lead ends. 
+1. Footprint anchor should be placed in the middle of the footprint (IPC-7351). Generally this is the centroid calculated with respect to the device lead ends.
    1. If the datasheet specifies an origin for Pick-and-Place, this should be used in preference.
 1. Pad layer settings:
    1. Front copper (`F.Cu`)
@@ -298,6 +303,9 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.9 - 31 July 2017
+1. Added section about keepout zones
 
 Revision 2.0.8 - 24 July 2017
 1. Added extra information for Silkscreen clearance
