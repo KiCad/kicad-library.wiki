@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.10, August 2017_  
+_Revision 2.0.11, September 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -238,8 +238,11 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
       1. Connectors, canned capacitors, crystals, should have a clearance of `0.5mm`
       1. BGA footprints should have a clearance of `1.0mm`
 1. Footprints should not be duplicated to match a different pin ordering. This is to be handled in the symbol libraries.
-1. If footprints contain multiple pads that are *physically connected*, these pads should all have the same number.
+1. Footprints that contain multiple pads or other conductive elements that are *physically connected* require special attention:
+   1. Multiple pads that are physically connected must share the same number
 <br><a href="images/klc_7_7.png"><img src="images/klc_7_7.png" width="200"/></a>
+   1. Thermal vias (if present) must share the same number as the thermal pad
+   1. If thermal vias are used, a copper pad on the `B.Cu` (bottom copper) layer should be added. This pad must be at least large enough to fully surround all thermal pads with a margin of `>= 0.5mm`. *Note: If the footprint datasheet gives a conflicting suggestion here, the datasheet should be given preference*
 1. Keepout Areas - until KiCad has a native method to define keepout areas within a footprint, keepouts should be defined as follows:
    1. Area shape should be drawn on the `Dwgs.User` layer
    1. Area should be diagonally hatched
@@ -253,12 +256,16 @@ The following rules apply specifically to SMD footprints (the general rules in s
 1. Footprint *Placement type* should be set to `Surface mount`
 1. Footprint anchor should be placed in the middle of the footprint (IPC-7351). Generally this is the centroid calculated with respect to the device lead ends.
    1. If the datasheet specifies an origin for Pick-and-Place, this should be used in preference.
-1. Pad layer settings:
-   1. Front copper (`F.Cu`)
-   1. Front Mask (`F.Mask`)
-   1. Front paste (`F.Paste`)
+1. Pad construction for SMT pads has two options:
+   1. Normal pads for device pin/lead connections should use the following layers:
+      1. Front Copper (`F.Cu`)
+      1. Front Mask (`F.Mask`)
+      1. Front Paste (`F.Paste`)
+   1. Pads which require specific stencil opening shape and aperture design (e.g. thermal pads)
+      1. Construct copper shape with pad(s) which use only `F.Cu` and `F.Mask` layers
+      1. Add required stencil opening(s) with pad(s) which only use `F.Paste` layer
 
-*Note: The layer requirements for surface mount pads often require adjustment based on solderpaste / stencil requirements. The manufacturer datasheet should be followed in preference to these layer suggestions if there is a conflict.*
+*Note: The layer requirements for surface mount pads often require adjustment based on paste/stencil requirements. The manufacturer datasheet should be followed in preference to these layer suggestions if there is a conflict.*
 
 **Example Images:**
   <br><a href="images/klc_8_2.png"><img src="images/klc_8_2.png" width="200"/></a>
@@ -303,6 +310,10 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.11 - 6 September 2017
+1. Added extra information to 7.7 re: thermal vias
+1. Added extra information to 8.3 re: required layers for stencil design
 
 Revision 2.0.10 - 4 August 2017
 1. Reduced minimum text size requirement for F.Fab RefDes
