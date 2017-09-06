@@ -263,7 +263,7 @@ The following rules apply specifically to SMD footprints (the general rules in s
       1. Front Paste (`F.Paste`)
    1. Pads which require specific stencil opening shape and aperture design (e.g. thermal pads)
       1. Construct copper shape with pad(s) which use only `F.Cu` and `F.Mask` layers
-      1. Add required stencil opening(s) with pad(s) which only use `F.Paste` layer
+      1. Add required stencil opening(s) with pad(s) which only use `F.Paste` layer, and do not have a pad number
 
 *Note: The layer requirements for surface mount pads often require adjustment based on paste/stencil requirements. The manufacturer datasheet should be followed in preference to these layer suggestions if there is a conflict.*
 
