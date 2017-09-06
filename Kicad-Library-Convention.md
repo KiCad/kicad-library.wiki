@@ -1,6 +1,6 @@
 # KiCad Library Convention
 
-_Revision 2.0.11, September 2017_  
+_Revision 2.0.12, September 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
 _[kicad-lib-committers](https://launchpad.net/~kicad-lib-committers)_  
@@ -55,7 +55,7 @@ Symbol names should consist of only allowed characters as specified in `KLC 1.7`
    1. May be shortened for common components e.g. `Conn_` for *Connector*
    1. Reference designator may be substituted for common parts e.g. `D`, `C`, `LED` (IEEE 315-1975)
 1. Add the *manufacturer* name if it is required to differentiate from other similar parts
-1. Manufacturer Part Number (MPN) should be used given preference
+1. Manufacturer Part Number (MPN) should be given preference, unless the symbol is generic
 1. Part number, including extension for specific footprint (JEDEC for common devices, e.g. `1N4001`)
 1. Any modification to the original symbol, indicated by appending the reason e.g. different pin ordering `Q_NPN_EBC`, `Q_NPN_BCE`
 1. Indicate quantity of elements for symbols arrays e.g. resistor array with 8 elements: `Resistor_x8`
@@ -203,8 +203,8 @@ Each footprint is specified in a `.kicad_mod` file within the `.pretty` director
       1. Text thickness = `0.15mm`
       1. Must be fully visible after component placement
    1. Silkscreen clearance
-      1. Silkscreen must not be placed over pads
-      1. Silkscreen must have at least 0.2mm clearance around pads
+      1. Silkscreen must not be placed over pads or areas of exposed copper
+      1. Silkscreen-pad clearance must be at least `0.2mm` or greater than the pad-mask-expansion (whichever is greater)
    1. For SMD components, silkscreen is completely visible after board assembly (must not be under component)
    1. For THT components, silkscreen outline must be visible after board assembly. Silkscreen may be added under component to aid in assembly
    1. Silkscreen line width is `0.12mm` (`0.1mm` is allowed for high density, `0.15mm` for low density) - IPC-7351C
@@ -310,6 +310,10 @@ The following rules apply specifically to THT footprints (the general rules in s
 ***
 
 **Changelog**
+
+Revision 2.0.12 - 7 September 2017
+1. Fixed typo in 3.3
+1. Added clarity to 7.3
 
 Revision 2.0.11 - 6 September 2017
 1. Added extra information to 7.7 re: thermal vias
