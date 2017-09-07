@@ -111,11 +111,11 @@ Further information on symbol naming is available in the [[Frequently Asked Ques
       1. For power-flag symbols (e.g. `+5V`, `GND`) the RefDes must always be `#PWR` (with leading `#` character)
       1. For graphical symbols (no pins or footprint) the RefDes must be set to `#SYM` and must be *invisible*.
    1. The __Value__ field contains the name of the symbol and is *visible*.
-      *For power and graphical symbols, the value field must be invisible*
+      *(Exception: For power and graphical symbols, the value field must be invisible)*
    1. The __Footprint__ field is filled according to rule `4.12` (below) and is *invisible*
    1. The __Datasheet__ field is left blank and is *invisible*
    1. The symbol contains no other custom fields
-1. Part meta-data is filled in as appropriate
+1. Part meta-data is filled in as appropriate. This meta-data is stored in the `<libname>.dcm` file, and must be filled in for each symbol and each of the symbol's aliases
    1. __Description__ field contains comma-separated device information
       1. For symbols with a default footprint, the human-readable footprint name should be appended to the description e.g. `SOIC-8`
    1. Part name should *not* be included in the Description field
