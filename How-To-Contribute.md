@@ -1,6 +1,6 @@
 # How to Contribute to KiCad Libraries
 
-1. If you don't have one, create an account on **[GitHub](https:\\www.github.com)**.
+1. If you don't have one, create an account on **[GitHub](https://github.com/join)**.
 
 1. Fork the repository on which you want to work, under your account. [Read how]
 (https://help.github.com/articles/fork-a-repo)
