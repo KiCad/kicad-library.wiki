@@ -45,7 +45,7 @@ Currently there are a number of symbols and footprints in the official libraries
 
 Pull requests are subjected to a set of Python scripts to run automatic validation checks. While these scripts cannot check every element of the KLC, and so pull requests also require manual checking by a librarian, they are invaluable for testing for common errors or problems in files.
 
-Users can run these scripts locally, which greatly speeds up the submission process. Scripts are available in the [KiCad Library Utils](https://github.com/KiCad/kicad-library-utilshttps://github.com/KiCad/kicad-library-utils) repository.
+Users can run these scripts locally, which greatly speeds up the submission process. Scripts are available in the [KiCad Library Utils](https://github.com/KiCad/kicad-library-utils) repository.
 
 ## Atomic vs Generic parts
 
