@@ -1,5 +1,9 @@
 # KiCad Library Convention
 
+## Deprecated
+
+**This version of the KLC is out of date. The KiCad library information can now be found on the official KiCad website. Refer to the [new KLC here](http://kicad-pcb.org/libraries/klc)
+
 _Revision 2.0.12, September 2017_  
 _Devised by **Carl Poirier, Oliver Walters**_  
 _With help from members of:_  
