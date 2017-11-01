@@ -1,3 +1,9 @@
+# Deprecated
+
+**These contribution guidelines are out of date. The KiCad library information can now be found on the official KiCad website. Refer to the [contribution guidelines here](http://kicad-pcb.org/libraries/contribute)**
+
+---
+
 # How to Contribute to KiCad Libraries
 
 1. If you don't have one, create an account on **[GitHub](https://github.com/join)**.
