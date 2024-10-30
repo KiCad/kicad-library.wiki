@@ -1,4 +1,8 @@
-# Welcome to the Kicad-Library Repository
+# Repository Deprecated
+
+This is an archive of the kicad-library repository for historical reasons.  KiCad no longer uses GitHub; all source code and library development takes place on GitLab.  Please check the official KiCad website for more information about contributing to the libraries: https://www.kicad.org/libraries/contribute/
+
+# Archive - KiCad Libraries
 
 This repository is separated into three folders, named [library](https://github.com/KiCad/kicad-library/tree/master/library), [template](https://github.com/KiCad/kicad-library/tree/master/template) and [modules](https://github.com/KiCad/kicad-library/tree/master/modules).
 
