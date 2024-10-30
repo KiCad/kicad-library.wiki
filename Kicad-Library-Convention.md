@@ -1,6 +1,6 @@
 # Deprecated
 
-**This version of the KLC is out of date. The KiCad library information can now be found on the official KiCad website. Refer to the [new KLC here](http://kicad-pcb.org/libraries/klc)**
+**This version of the KLC is out of date. The KiCad library information can now be found on the official KiCad website. Refer to the [new KLC here](https://klc.kicad.org)**
 
 ---
 
