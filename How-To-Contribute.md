@@ -1,6 +1,6 @@
 # Deprecated
 
-**These contribution guidelines are out of date. The KiCad library information can now be found on the official KiCad website. Refer to the [contribution guidelines here](http://kicad-pcb.org/libraries/contribute)**
+**These contribution guidelines are out of date. The KiCad library information can now be found on the official KiCad website. Refer to the [contribution guidelines here](https://www.kicad.org/libraries/contribute)**
 
 ---
 
